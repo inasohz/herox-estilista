@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="theme-color" content="#963484">
+  <title>Panel privado | Herox Estilista</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="180x180" href="assets/img/favicon-180.png">
+  <link rel="apple-touch-icon" href="assets/img/favicon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="admin-page">
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-star" viewBox="0 0 24 24">
+      <path d="M12 0c.5 7.5 4.5 11.5 12 12-7.5.5-11.5 4.5-12 12-.5-7.5-4.5-11.5-12-12C7.5 11.5 11.5 7.5 12 0Z" fill="currentColor" stroke="none"/>
+    </symbol>
+  </svg>
+
+  <main class="admin">
+    <section class="admin-login" id="admin-login" aria-labelledby="admin-login-title">
+      <div class="admin-login__card">
+        <a class="admin-login__brand" href="index.html" aria-label="Herox Estilista — Volver al sitio">
+          <img src="assets/img/isologo-ink.png" alt="Herox — Peluquería, Estilismo y Color" width="726" height="212">
+        </a>
+        <p class="section__eyebrow">
+          <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
+          Acceso privado
+        </p>
+        <h1 class="admin-login__title" id="admin-login-title">Panel de visitas</h1>
+        <p class="admin-login__text">Ingresa con tu usuario y contraseña para ver las visitas al sitio y los servicios consultados.</p>
+
+        <form class="admin-form" id="admin-login-form" novalidate>
+          <label class="admin-field" for="admin-user">
+            <span>Usuario</span>
+            <input id="admin-user" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+          </label>
+          <label class="admin-field" for="admin-password">
+            <span>Contraseña</span>
+            <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+          </label>
+          <p class="admin-error" id="admin-login-error" role="alert" hidden></p>
+          <button class="btn btn--primary admin-submit" type="submit" id="admin-login-submit">Ingresar</button>
+        </form>
+
+        <a class="admin-back" href="index.html">Volver al sitio</a>
+      </div>
+    </section>
+
+    <section class="admin-dashboard" id="admin-dashboard" aria-labelledby="admin-dashboard-title" hidden>
+      <header class="admin-head">
+        <div class="admin-head__brand">
+          <a class="admin-head__logo" href="index.html" aria-label="Herox Estilista — Volver al sitio">
+            <img src="assets/img/isologo-ink.png" alt="Herox — Peluquería, Estilismo y Color" width="726" height="212">
+          </a>
+          <div>
+            <p class="section__eyebrow">
+              <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
+              Panel privado
+            </p>
+            <h1 class="admin-head__title" id="admin-dashboard-title">Visitas y consultas</h1>
+          </div>
+        </div>
+        <div class="admin-head__actions">
+          <a class="btn btn--outline btn--sm" href="index.html">Ver sitio</a>
+          <button class="btn btn--dark btn--sm" type="button" id="admin-logout">Cerrar sesión</button>
+        </div>
+      </header>
+
+      <div class="admin-toolbar">
+        <p class="admin-updated" id="admin-updated" aria-live="polite"></p>
+        <button class="btn btn--ghost-ink btn--sm" type="button" id="admin-refresh">Actualizar</button>
+      </div>
+
+      <p class="admin-error admin-error--panel" id="admin-dashboard-error" role="alert" hidden></p>
+
+      <section class="admin-section" aria-labelledby="admin-visits-title">
+        <div class="admin-section__head">
+          <div>
+            <h2 id="admin-visits-title">Visitas al sitio</h2>
+            <p>Una visita por sesión de navegador. No se incluye este panel.</p>
+          </div>
+        </div>
+        <div class="admin-stats">
+          <article class="admin-stat">
+            <span>Total</span>
+            <strong id="visits-total">—</strong>
+          </article>
+          <article class="admin-stat">
+            <span>Hoy</span>
+            <strong id="visits-today">—</strong>
+          </article>
+          <article class="admin-stat">
+            <span>Últimos 7 días</span>
+            <strong id="visits-7d">—</strong>
+          </article>
+          <article class="admin-stat">
+            <span>Últimos 30 días</span>
+            <strong id="visits-30d">—</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="admin-section" aria-labelledby="admin-services-title">
+        <div class="admin-section__head">
+          <div>
+            <h2 id="admin-services-title">Servicios consultados</h2>
+            <p>Clics en botones de WhatsApp del sitio, agrupados por servicio.</p>
+          </div>
+          <div class="admin-filters" role="group" aria-label="Filtrar servicios consultados por período">
+            <button class="admin-filter is-active" type="button" data-range="today" aria-pressed="true">Hoy</button>
+            <button class="admin-filter" type="button" data-range="7d" aria-pressed="false">7 días</button>
+            <button class="admin-filter" type="button" data-range="30d" aria-pressed="false">30 días</button>
+            <button class="admin-filter" type="button" data-range="all" aria-pressed="false">Todo</button>
+          </div>
+        </div>
+
+        <p class="admin-empty" id="admin-services-empty" hidden>Todavía no hay consultas registradas en este período.</p>
+        <div class="admin-table-wrap" id="admin-services-table" hidden>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Servicio</th>
+                <th scope="col">Categoría</th>
+                <th scope="col" class="admin-table__num">Consultas</th>
+                <th scope="col">Participación</th>
+              </tr>
+            </thead>
+            <tbody id="admin-services-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="assets/js/supabase-config.js" defer></script>
+  <script src="assets/js/admin.js" defer></script>
+</body>
+</html>
